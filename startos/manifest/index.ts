@@ -13,7 +13,7 @@ export const manifest = setupManifest({
   volumes: ['main', 'startos', 'public'],
   images: {
     phoenixd: {
-      source: { dockerBuild: { buildArgs: { IMAGE: 'acinq/phoenixd:0.9.3' } } },
+      source: { dockerBuild: { buildArgs: { IMAGE: 'acinq/phoenixd:0.9.5' } } },
       arch: ['x86_64', 'aarch64'],
       emulateMissing: false,
     },
