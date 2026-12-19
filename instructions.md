@@ -46,7 +46,7 @@ Left alone, these are phoenixd's own defaults, which do spend without asking.
 
 ### Server API
 
-Open the **Server API** interface to copy the address phoenixd listens on. All endpoints require HTTP basic auth with **an empty username** and your API password. For example, to fetch node info from another machine on your LAN:
+Copy the **Server API** address into a non-browser client. The HTTP API and WebSocket use HTTP Basic authentication with **an empty username** and your API password. For example, to fetch node info from another machine on your LAN:
 
 ```
 curl -u :<password> http://<server-api-address>/getinfo
