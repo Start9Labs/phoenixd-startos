@@ -120,7 +120,7 @@ Bound on the `api-multi` MultiHost over HTTP and not masked.
 
 **phoenixd is API-only — there is no interface to open in a browser.** You drive it with HTTP calls or the bundled command-line client.
 
-**Authentication is HTTP basic auth with an empty username** and the password from `phoenix.conf`, checked by phoenixd itself rather than by StartOS. Anyone who can reach the address with that password can spend, so treat both as wallet credentials.
+**Authentication is HTTP basic auth with an empty username** and the password from `phoenix.conf`, checked by phoenixd itself rather than by StartOS. The `/websocket` event stream takes the same Basic auth; phoenixd rejects WebSocket subprotocol authentication and password logins sent by browsers. Anyone who can reach the address with that password can spend, so treat both as wallet credentials.
 
 ## Installation and First-Run Flow
 
