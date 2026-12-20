@@ -1,38 +1,103 @@
 import { IMPOSSIBLE, VersionInfo } from '@start9labs/start-sdk'
 
 export const current = VersionInfo.of({
-  version: '0.9.3:0',
+  version: '0.9.5:0',
   releaseNotes: {
-    en_US: `Updated phoenixd to 0.9.3.
+    en_US: `Updated phoenixd to 0.9.5.
 
-- New: the webhook secret can be read from a file
-- Security: phoenixd now keeps its data files readable only by itself, and fixes the permissions of existing files when it starts
+**Client changes**
 
-[Full release notes](https://github.com/ACINQ/phoenixd/releases/tag/v0.9.3)`,
-    es_ES: `phoenixd actualizado a 0.9.3.
+- Browsers can no longer authenticate directly. Use a server-side client or webhooks to receive payment events
+- WebSocket clients must use HTTP Basic authentication instead of authenticating through a WebSocket subprotocol
+- LNURL payments require an amount or an explicit request to send the full spendable balance (\`sendAll=true\` in the API)
 
-- Nuevo: el secreto del webhook puede leerse desde un archivo
-- Seguridad: phoenixd ahora mantiene sus archivos de datos legibles solo por sí mismo y corrige los permisos de los archivos existentes al iniciarse
+**Security**
 
-[Notas completas de la versión](https://github.com/ACINQ/phoenixd/releases/tag/v0.9.3)`,
-    de_DE: `phoenixd auf 0.9.3 aktualisiert.
+- Exporting payments now requires the full-access password
+- Lightning addresses are validated, offers must match the wallet's Bitcoin network, and LNURL requests are limited in size and duration
 
-- Neu: Das Webhook-Geheimnis kann aus einer Datei gelesen werden
-- Sicherheit: phoenixd hält seine Datendateien jetzt nur für sich selbst lesbar und korrigiert beim Start die Berechtigungen vorhandener Dateien
+**Fixes**
 
-[Vollständige Versionshinweise](https://github.com/ACINQ/phoenixd/releases/tag/v0.9.3)`,
-    pl_PL: `Zaktualizowano phoenixd do 0.9.3.
+- Settings whose value contains "=" are now read correctly
+- Slow webhooks no longer hold up other payment events
 
-- Nowość: sekret webhooka można odczytać z pliku
-- Bezpieczeństwo: phoenixd udostępnia teraz swoje pliki danych do odczytu tylko sobie i przy uruchomieniu poprawia uprawnienia istniejących plików
+[Full release notes](https://github.com/ACINQ/phoenixd/releases/tag/v0.9.5)`,
+    es_ES: `phoenixd actualizado a 0.9.5.
 
-[Pełne informacje o wydaniu](https://github.com/ACINQ/phoenixd/releases/tag/v0.9.3)`,
-    fr_FR: `phoenixd mis à jour vers 0.9.3.
+**Cambios para los clientes**
 
-- Nouveau : le secret du webhook peut être lu depuis un fichier
-- Sécurité : phoenixd rend désormais ses fichiers de données lisibles par lui seul et corrige les permissions des fichiers existants au démarrage
+- Los navegadores ya no pueden autenticarse directamente. Los eventos de pago se pueden recibir mediante un cliente del lado del servidor o webhooks
+- Los clientes WebSocket deben usar la autenticación básica HTTP en lugar de autenticarse mediante un subprotocolo WebSocket
+- Los pagos mediante LNURL requieren indicar un importe o solicitar explícitamente el envío de todo el saldo disponible (\`sendAll=true\` en la API)
 
-[Notes de version complètes](https://github.com/ACINQ/phoenixd/releases/tag/v0.9.3)`,
+**Seguridad**
+
+- Exportar pagos ahora requiere la contraseña de acceso completo
+- Se validan las direcciones Lightning, las ofertas deben corresponder a la red Bitcoin de la cartera y las solicitudes LNURL tienen límites de tamaño y duración
+
+**Correcciones**
+
+- Los ajustes cuyo valor contiene "=" ahora se leen correctamente
+- Los webhooks lentos ya no retrasan otros eventos de pago
+
+[Notas completas de la versión](https://github.com/ACINQ/phoenixd/releases/tag/v0.9.5)`,
+    de_DE: `phoenixd auf 0.9.5 aktualisiert.
+
+**Änderungen für Clients**
+
+- Browser können sich nicht mehr direkt anmelden. Zahlungsereignisse lassen sich über einen serverseitigen Client oder per Webhook empfangen
+- WebSocket-Clients müssen HTTP-Basisauthentifizierung anstelle der Anmeldung über ein WebSocket-Subprotokoll verwenden
+- Für LNURL-Zahlungen muss ein Betrag angegeben oder ausdrücklich das gesamte verfügbare Guthaben gesendet werden (\`sendAll=true\` in der API)
+
+**Sicherheit**
+
+- Das Exportieren von Zahlungen erfordert jetzt das Passwort mit vollem Zugriff
+- Lightning-Adressen werden geprüft, Angebote müssen zum Bitcoin-Netzwerk der Wallet passen und LNURL-Anfragen sind in Größe und Dauer begrenzt
+
+**Fehlerbehebungen**
+
+- Einstellungen, deren Wert "=" enthält, werden jetzt korrekt gelesen
+- Langsame Webhooks halten andere Zahlungsereignisse nicht mehr auf
+
+[Vollständige Versionshinweise](https://github.com/ACINQ/phoenixd/releases/tag/v0.9.5)`,
+    pl_PL: `Zaktualizowano phoenixd do 0.9.5.
+
+**Zmiany dla klientów**
+
+- Uwierzytelnianie bezpośrednio z przeglądarki nie jest już obsługiwane. Zdarzenia płatności można odbierać przez klienta po stronie serwera lub webhooki
+- Klienci WebSocket muszą używać podstawowego uwierzytelniania HTTP zamiast uwierzytelniania przez podprotokół WebSocket
+- Płatności przez LNURL wymagają podania kwoty albo wyraźnej dyspozycji wysłania całego dostępnego salda (\`sendAll=true\` w API)
+
+**Bezpieczeństwo**
+
+- Eksport płatności wymaga teraz hasła z pełnym dostępem
+- Adresy Lightning są weryfikowane, oferty muszą odpowiadać sieci Bitcoin portfela, a żądania LNURL mają ograniczony rozmiar i czas trwania
+
+**Poprawki**
+
+- Ustawienia, których wartość zawiera "=", są teraz odczytywane poprawnie
+- Wolne webhooki nie wstrzymują już innych zdarzeń płatności
+
+[Pełne informacje o wydaniu](https://github.com/ACINQ/phoenixd/releases/tag/v0.9.5)`,
+    fr_FR: `phoenixd mis à jour vers 0.9.5.
+
+**Changements pour les clients**
+
+- Les navigateurs ne peuvent plus s'authentifier directement. Utilisez un client côté serveur ou des webhooks pour recevoir les événements de paiement
+- Les clients WebSocket doivent utiliser l'authentification HTTP Basic plutôt que de s'authentifier via un sous-protocole WebSocket
+- Pour payer via LNURL, indiquez un montant ou demandez explicitement d'envoyer la totalité du solde disponible (\`sendAll=true\` dans l'API)
+
+**Sécurité**
+
+- L'export des paiements exige désormais le mot de passe à accès complet
+- Les adresses Lightning sont validées, les offres doivent correspondre au réseau Bitcoin du portefeuille et les requêtes LNURL sont limitées en taille et en durée
+
+**Corrections**
+
+- Les paramètres dont la valeur contient « = » sont désormais lus correctement
+- Les webhooks lents ne retardent plus les autres événements de paiement
+
+[Notes de version complètes](https://github.com/ACINQ/phoenixd/releases/tag/v0.9.5)`,
   },
   migrations: {
     up: async ({ effects }) => {},
