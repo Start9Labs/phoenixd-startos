@@ -46,16 +46,16 @@ Left alone, these are phoenixd's own defaults, which do spend without asking.
 
 ### Server API
 
-Copy the **Server API** address into a non-browser client. The HTTP API and WebSocket use HTTP Basic authentication with **an empty username** and your API password. For example, to fetch node info from another machine on your LAN:
+Copy the **Server API** URL into a non-browser client. The HTTP API and WebSocket use HTTP Basic authentication with **an empty username** and your API password. In these examples, `SERVER_API` is the copied URL (keep its scheme and omit any trailing slash) and `API_PASSWORD` is your API password. To fetch node info:
 
-```
-curl -u :<password> http://<server-api-address>/getinfo
+```sh
+curl --user ":$API_PASSWORD" "$SERVER_API/getinfo"
 ```
 
-Endpoints that change something take a `POST` with form parameters. To create an invoice:
+To create an invoice, send a `POST` with form parameters:
 
-```
-curl -u :<password> -d amountSat=1000 -d description=test http://<server-api-address>/createinvoice
+```sh
+curl --user ":$API_PASSWORD" -d amountSat=1000 -d description=test "$SERVER_API/createinvoice"
 ```
 
 To be told about payments as they arrive, connect to the `/websocket` endpoint, or add a `webhookUrl` parameter to `/createinvoice` and phoenixd will `POST` to that address when the invoice is paid.
@@ -75,18 +75,20 @@ Each command below calls the API endpoint of the same name unless the table give
 | --- | --- | --- |
 | See the node, its channels and block height | `getinfo` | |
 | See your balance and fee credit | `getbalance` | |
-| Request a payment | `createinvoice` | `--description`; optional `--amountSat`, `--expirySeconds`, `--externalId`, `--webhookUrl` |
+| Request a payment | `createinvoice` | Exactly one of `--description` or `--descriptionHash`; optional `--amountSat`, `--expirySeconds`, `--externalId`, `--webhookUrl` |
 | Get a reusable Lightning offer | `getoffer` | |
 | Get a Lightning address (needs an open channel) | `getlnaddress` | |
-| Pay an invoice | `payinvoice` | `--invoice`; `--amountSat` if the invoice has no amount |
-| Pay an offer | `payoffer` | `--offer`; `--amountSat` if the offer has no amount; optional `--message` |
-| Pay a Lightning address | `paylnaddress` | `--address`, `--amountSat`; optional `--message` |
-| List received payments | `listincomingpayments` (`/payments/incoming`) | optional `--from`, `--to`, `--limit`, `--offset`; `--all=true` adds unpaid invoices |
+| Pay an invoice | `payinvoice` | `--invoice`; takes an explicit amount if the invoice has none |
+| Pay an offer | `payoffer` | `--offer`; takes an explicit amount if the offer has none; optional `--message` |
+| Pay a Lightning address | `paylnaddress` | `--address` and an explicit amount; optional `--message` |
+| List received payments | `listincomingpayments` (`/payments/incoming`) | optional `--from`, `--to`, `--limit`, `--offset`, `--externalId`; `--all=true` adds unpaid invoices |
 | List sent payments | `listoutgoingpayments` (`/payments/outgoing`) | optional `--from`, `--to`, `--limit`, `--offset`; `--all=true` adds failed payments |
 | Estimate the cost of inbound liquidity | `estimateliquidityfees` | `--amountSat` |
 | Withdraw to a Bitcoin address | `sendtoaddress` | `--address`, `--amountSat`, `--feerateSatByte` |
-| Speed up an unconfirmed withdrawal | `bumpfee` | `--feerateSatByte` |
+| Raise the fee of an unconfirmed channel transaction | `bumpfee` | `--feerateSatByte` |
 | Close a channel to a Bitcoin address | `closechannel` | `--channelId`, `--address`, `--feerateSatByte` |
+
+For `payinvoice`, `payoffer`, and `paylnaddress`, use `--amountSat` to set the amount or `--sendAll` to spend the available Lightning balance. Do not pass both. For the payment lists, `--from` and `--to` are Unix timestamps in milliseconds.
 
 Run `phoenix-cli --help` for every command, or `phoenix-cli <command> --help` for one command's parameters.
 
