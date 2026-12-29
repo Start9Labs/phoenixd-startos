@@ -5,7 +5,7 @@ phoenixd is API-only — there is no web UI. You drive it from the **Server API*
 ## Documentation
 
 - [Start9 Bitcoin Guides](https://docs.start9.com/bitcoin-guides/) — connecting wallets to a Lightning node on StartOS.
-- [phoenixd server docs](https://phoenix.acinq.co/server/*) — the upstream operator guide and the HTTP API reference: configuration, `phoenix-cli` usage, every endpoint, and how channels and fees work.
+- [phoenixd server docs](https://phoenix.acinq.co/server) ([API source](https://github.com/ACINQ/phoenixd/blob/master/src/commonMain/kotlin/fr/acinq/phoenixd/Api.kt)) — the upstream operator guide and the HTTP API reference: configuration, `phoenix-cli` usage, every endpoint, and how channels and fees work.
 
 ## What you get on StartOS
 
@@ -52,7 +52,13 @@ Copy the **Server API** address into a non-browser client. The HTTP API and WebS
 curl -u :<password> http://<server-api-address>/getinfo
 ```
 
-See the upstream docs for the full endpoint list (`/createinvoice`, `/payinvoice`, `/listchannels`, webhook registration, etc.).
+Endpoints that change something take a `POST` with form parameters. To create an invoice:
+
+```
+curl -u :<password> -d amountSat=1000 -d description=test http://<server-api-address>/createinvoice
+```
+
+To be told about payments as they arrive, connect to the `/websocket` endpoint, or add a `webhookUrl` parameter to `/createinvoice` and phoenixd will `POST` to that address when the invoice is paid.
 
 ### phoenix-cli
 
@@ -62,6 +68,27 @@ The image ships with `phoenix-cli`, which speaks to the same HTTP API. Open the 
 phoenix-cli getinfo
 phoenix-cli createinvoice --amountSat=1000 --description="test"
 ```
+
+Each command below calls the API endpoint of the same name unless the table gives another, and the endpoint takes the same parameters without the dashes. Amounts are in satoshis, and fee rates in satoshis per virtual byte.
+
+| To do this | Command | Parameters |
+| --- | --- | --- |
+| See the node, its channels and block height | `getinfo` | |
+| See your balance and fee credit | `getbalance` | |
+| Request a payment | `createinvoice` | `--description`; optional `--amountSat`, `--expirySeconds`, `--externalId`, `--webhookUrl` |
+| Get a reusable Lightning offer | `getoffer` | |
+| Get a Lightning address (needs an open channel) | `getlnaddress` | |
+| Pay an invoice | `payinvoice` | `--invoice`; `--amountSat` if the invoice has no amount |
+| Pay an offer | `payoffer` | `--offer`; `--amountSat` if the offer has no amount; optional `--message` |
+| Pay a Lightning address | `paylnaddress` | `--address`, `--amountSat`; optional `--message` |
+| List received payments | `listincomingpayments` (`/payments/incoming`) | optional `--from`, `--to`, `--limit`, `--offset`; `--all=true` adds unpaid invoices |
+| List sent payments | `listoutgoingpayments` (`/payments/outgoing`) | optional `--from`, `--to`, `--limit`, `--offset`; `--all=true` adds failed payments |
+| Estimate the cost of inbound liquidity | `estimateliquidityfees` | `--amountSat` |
+| Withdraw to a Bitcoin address | `sendtoaddress` | `--address`, `--amountSat`, `--feerateSatByte` |
+| Speed up an unconfirmed withdrawal | `bumpfee` | `--feerateSatByte` |
+| Close a channel to a Bitcoin address | `closechannel` | `--channelId`, `--address`, `--feerateSatByte` |
+
+Run `phoenix-cli --help` for every command, or `phoenix-cli <command> --help` for one command's parameters.
 
 Inside the container `phoenix-cli` reads the password from the configuration itself, so you do not need to pass it.
 
